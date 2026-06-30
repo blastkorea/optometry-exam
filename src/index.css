@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+/* ── Print system ─────────────────────────────────────────────────────────── */
+
+/* Hide print overlay on screen */
+#print-overlay {
+  display: none;
+}
+
+/* When printing, hide the entire app and show only the print overlay */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide all regular app UI */
+  body > #root {
+    display: none !important;
+  }
+
+  /* Also catch the .no-print class anywhere it's used */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show the print overlay full-page */
+  #print-overlay {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 99999;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10pt;
+    color: #000;
+  }
+
+  /* Page layout */
+  .print-doc {
+    padding: 16mm 18mm;
+    page-break-after: always;
+  }
+
+  /* Shared header */
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 6pt;
+    margin-bottom: 12pt;
+    border-bottom: 2px solid #000;
+  }
+
+  .print-title {
+    font-size: 14pt;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .print-meta {
+    font-size: 10pt;
+    color: #444;
+  }
+
+  /* ── Exam paper: 2-column layout ─────────── */
+  .print-two-col {
+    column-count: 2;
+    column-gap: 14mm;
+    column-rule: 1px solid #ccc;
+  }
+
+  .print-question {
+    break-inside: avoid;
+    margin-bottom: 10pt;
+  }
+
+  .print-q-num {
+    font-weight: 700;
+    margin-bottom: 2pt;
+  }
+
+  .print-q-text {
+    margin-bottom: 4pt;
+    line-height: 1.5;
+  }
+
+  .print-q-img {
+    max-width: 100%;
+    max-height: 80mm;
+    object-fit: contain;
+    margin: 4pt 0;
+  }
+
+  .print-options {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 9.5pt;
+  }
+
+  .print-options li {
+    margin-bottom: 1.5pt;
+  }
+
+  .print-opt-num {
+    font-weight: 600;
+    margin-right: 2pt;
+  }
+
+  /* ── Answer sheet ───────────────────────── */
+  .print-answer-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-bottom: 6pt;
+  }
+
+  .print-answer-table th,
+  .print-answer-table td {
+    border: 1px solid #999;
+    text-align: center;
+    padding: 3pt 4pt;
+    min-width: 18pt;
+  }
+
+  .print-answer-table th {
+    background: #f0f0f0;
+    font-weight: 700;
+  }
+
+  .print-explanations {
+    margin-top: 14pt;
+  }
+
+  .print-exp-item {
+    margin-bottom: 10pt;
+    break-inside: avoid;
+    border-left: 3px solid #3b82f6;
+    padding-left: 8pt;
+  }
+
+  .print-exp-num {
+    font-weight: 700;
+    margin-bottom: 2pt;
+  }
+
+  .print-exp-q {
+    font-size: 9pt;
+    color: #333;
+    margin-bottom: 2pt;
+  }
+
+  .print-exp-text {
+    font-size: 9pt;
+    color: #555;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  /* ── Student report ─────────────────────── */
+  .print-student-info table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-bottom: 8pt;
+  }
+
+  .print-student-info th,
+  .print-student-info td {
+    border: 1px solid #ccc;
+    padding: 4pt 8pt;
+  }
+
+  .print-student-info th {
+    background: #f5f5f5;
+    font-weight: 700;
+    white-space: nowrap;
+    width: 1%;
+  }
+
+  .print-section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 3pt;
+  }
+}
